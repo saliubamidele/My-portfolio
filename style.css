@@ -85,23 +85,33 @@ nav a:hover {
 /* ---------- Hero ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 40px;
   align-items: center;
-  padding: 72px 0 88px;
+  padding: 56px 0 72px;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 8vw, 84px);
+  font-size: clamp(36px, 5vw, 56px);
   font-weight: 700;
-  max-width: 12ch;
+  max-width: 14ch;
+}
+
+.hero .role {
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 16px 0 0;
+  max-width: 30ch;
+  color: transparent;
 }
 
 .hero p {
   max-width: 52ch;
   color: var(--muted);
-  font-size: 20px;
-  margin: 28px 0 36px;
+  font-size: 18px;
+  margin: 20px 0 28px;
 }
 
 .btns {
@@ -147,8 +157,8 @@ nav a:hover {
 /* ---------- About ---------- */
 .about {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
 }
 
 .about p {
@@ -175,7 +185,7 @@ nav a:hover {
 }
 
 /* ---------- Contact ---------- */
-.section.contact > .wrap > h2 {
+#contact > .wrap > h2 {
   font-size: clamp(32px, 6vw, 56px);
   max-width: 14ch;
 }
@@ -203,35 +213,6 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Phone layout ---------- */
-@media (max-width: 640px) {
-  body {
-    font-size: 16px;
-      .proj {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .thumb {
-    aspect-ratio: 16 / 9;
-  }
-  }
-
-  nav {
-    gap: 16px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 32px 0 56px;
-  }
-
-  .photo {
-    order: -1;
-    max-width: 160px;
-  }
-}
 /* ---------- Sections ---------- */
 section {
   padding: 64px 0;
@@ -246,7 +227,7 @@ section > .wrap > h2 {
 /* ---------- Projects ---------- */
 .proj {
   display: grid;
-  grid-template-columns: 140px 1fr auto;
+  grid-template-columns: 140px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   padding: 26px 0;
@@ -284,16 +265,6 @@ section > .wrap > h2 {
   color: var(--muted);
 }
 
-.go {
-  font-size: 15px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.proj:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .g {
   background: var(--gtext);
   -webkit-background-clip: text;
@@ -305,4 +276,77 @@ section > .wrap > h2 {
 
 .photo {
   box-shadow: 0 0 70px rgba(139, 123, 255, 0.35);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .wrap {
+    padding: 0 20px;
+  }
+
+  .top {
+    gap: 16px;
+    padding: 22px 0;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 36px 0 52px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+
+  .hero .role {
+    font-size: 21px;
+  }
+
+  .photo {
+    max-width: 140px;
+    order: 1;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .skills li {
+    gap: 12px;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  section > .wrap > h2 {
+    margin-bottom: 24px;
+  }
+
+  .proj {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 9;
+  }
+
+  footer {
+    padding: 28px 0 40px;
+  }
 }
